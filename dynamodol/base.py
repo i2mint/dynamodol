@@ -535,6 +535,25 @@ class DynamoDbBaseReader(KvReader):
         primary_key = self._primary_key(k)
         return self.format_get_item(self._item_of_primary_key(primary_key, k))
 
+    def __contains__(self, k):
+        """Whether iterating gives ``k``, asked of the table as one ``GetItem``.
+
+        The table is scanned only for a subclass with an iteration of its own, or a key
+        that boto3 cannot send (e.g. a float).
+        """
+        if _overrides_reader_protocol(self):
+            return super().__contains__(k)
+        try:
+            primary_key = self._primary_key(k)
+            if self.format_get_key(primary_key) != k:  # e.g. a tuple too long
+                return False
+            get_item_or_raise(self.table, primary_key, k, **self._keys_expression)
+        except KeyError:
+            return False
+        except TypeError:
+            return super().__contains__(k)
+        return True
+
     def _scan_records(self, projection):
         """The raw records for a ``projection`` (an ``Expression*`` kwargs dict)."""
         return list(paginated(self.table.scan, **projection))

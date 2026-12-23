@@ -176,6 +176,10 @@ class DynamoDbQueryReader(DynamoDbBaseReader):
             result["FilterExpression"] = self.attr_query
         return result
 
+    def __contains__(self, k):
+        """Whether the query gives ``k`` (``GetItem`` takes no filter, so it is run)."""
+        return any(k == key for key in self)
+
     def _scan_records(self, projection):
         return list(paginated(self.table.query, **self.filter_kwargs, **projection))
 
@@ -227,6 +231,11 @@ class DynamoDbPartitionReader(DynamoDbQueryReader):
 
     def _primary_key(self, k) -> dict:
         return {self.partition_key: self.partition, self.sort_key: k}
+
+    def __contains__(self, k):
+        if self.attr_query:  # the partition is in the primary key, this filter is not
+            return super().__contains__(k)
+        return DynamoDbBaseReader.__contains__(self, k)
 
 
 @dataclass
