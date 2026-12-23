@@ -119,16 +119,27 @@ db_defaults = {
 }
 
 
+DFLT_ENDPOINT_URL = "http://localhost:8000"  # DynamoDB Local
+
+
 def get_db(
     aws_access_key_id="",
     aws_secret_access_key="",
     aws_session_token="",
     region_name="",
-    endpoint_url="http://localhost:8000",
+    endpoint_url=None,
 ):
-    resource_kwargs = (
-        {"region_name": region_name} if region_name else {"endpoint_url": endpoint_url}
-    )
+    """A boto3 ``dynamodb`` resource.
+
+    ``region_name`` and ``endpoint_url`` are both passed when given (a local server
+    with a region, for instance). With neither, the resource points at a local server
+    (``DFLT_ENDPOINT_URL``); with a region only, at that region's AWS endpoint.
+    """
+    resource_kwargs = {}
+    if region_name:
+        resource_kwargs["region_name"] = region_name
+    if endpoint_url or not region_name:
+        resource_kwargs["endpoint_url"] = endpoint_url or DFLT_ENDPOINT_URL
     if aws_access_key_id:
         resource_kwargs["aws_access_key_id"] = aws_access_key_id
         resource_kwargs["aws_secret_access_key"] = aws_secret_access_key
