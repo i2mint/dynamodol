@@ -9,7 +9,7 @@
 - [dynamodol](_autosummary/dynamodol.html.md): | base | DynamoDB (through boto3) with a simple (dict-like or list-like) interface |
 - [dynamodol.base](_autosummary/dynamodol.base.html.md): DynamoDB (through boto3) with a simple (dict-like or list-like) interface
 - [dynamodol.partition_query](_autosummary/dynamodol.partition_query.html.md): Stores for filtered data sets
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 15:09 UTC from commit b1eb3ca on branch master, for dynam...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:01 UTC from commit 6e9ef11 on branch master, for dynam...
 
 ## Optional
 
