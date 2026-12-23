@@ -233,7 +233,10 @@ class DynamoDbPartitionReader(DynamoDbQueryReader):
         return {self.partition_key: self.partition, self.sort_key: k}
 
     def __contains__(self, k):
-        if self.attr_query:  # the partition is in the primary key, this filter is not
+        """As the base reader: one ``GetItem``. But the query is run if it filters on
+        attributes, or in a subclass from elsewhere, which may have narrowed it."""
+        is_ours = type(self).__module__.partition(".")[0] == __name__.partition(".")[0]
+        if self.attr_query or not is_ours:
             return super().__contains__(k)
         return DynamoDbBaseReader.__contains__(self, k)
 

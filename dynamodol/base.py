@@ -538,10 +538,12 @@ class DynamoDbBaseReader(KvReader):
     def __contains__(self, k):
         """Whether iterating gives ``k``, asked of the table as one ``GetItem``.
 
-        The table is scanned only for a subclass with an iteration of its own, or a key
-        that boto3 cannot send (e.g. a float).
+        The table is scanned only for a subclass with an iteration of its own, for a key
+        that isn't a string where one field is the key (a lookup refuses it), or for one
+        that boto3 can't send (e.g. a float).
         """
-        if _overrides_reader_protocol(self):
+        is_refused_by_lookup = len(self.key_fields) == 1 and not isinstance(k, str)
+        if is_refused_by_lookup or _overrides_reader_protocol(self):
             return super().__contains__(k)
         try:
             primary_key = self._primary_key(k)
@@ -550,7 +552,7 @@ class DynamoDbBaseReader(KvReader):
             get_item_or_raise(self.table, primary_key, k, **self._keys_expression)
         except KeyError:
             return False
-        except TypeError:
+        except (TypeError, ArithmeticError):  # from boto3's serializer
             return super().__contains__(k)
         return True
 

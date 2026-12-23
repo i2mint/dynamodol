@@ -1,5 +1,7 @@
 """``k in store`` reads one item, and says what iterating would. No AWS needed."""
 
+from decimal import Decimal, Inexact
+
 import pytest
 from dol import KeyCodecs, filt_iter
 
@@ -87,6 +89,33 @@ def test_a_key_that_boto3_cannot_send_is_looked_for_by_iterating():
         get_error=TypeError("Float types are not supported"),
     )
     assert ("a", 5.0) in s and ("a", 5.5) not in s
+
+
+def test_a_number_as_the_only_key_is_found():
+    s, _ = _store(items=[{"key": Decimal(5), "value": "A"}])
+    assert 5 in s and Decimal(5) in s and 6 not in s
+
+
+def test_a_number_that_boto3_refuses_is_absent():
+    inexact = Inexact("too many digits")
+    s, _ = _store(items=PAIRS, key_fields=("pkey", "skey"), get_error=inexact)
+    assert ("a", 10**40 + 1) not in s
+
+
+def test_a_subclass_that_narrows_the_query_is_respected():
+    class OnlyX(DynamoDbPartitionPersister):
+        def __iter__(self):  # the fake table applies no filter: do it here
+            return (k for k in super().__iter__() if k.startswith("x"))
+
+    class ByQuery(DynamoDbPrefixReader):
+        """Narrows only ``key_query``, so its keys are those the query gives."""
+
+    kwargs = dict(items=PAIRS, key_fields=("pkey", "skey"), partition="a")
+    s, _ = _store(OnlyX, **kwargs)
+    assert "x1" in s and "y1" not in s
+    s, table = _store(ByQuery, **kwargs)
+    table.query = lambda **_: {"Items": PAIRS[:1]}
+    assert "x1" in s and "y1" not in s
 
 
 def test_a_backend_failure_is_not_an_absent_key():
