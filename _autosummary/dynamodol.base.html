@@ -90,11 +90,13 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#dynamodol.base.DynamoDbBaseReader.ValuesView"><code class="docutils literal notranslate"><span class="pre">DynamoDbBaseReader.ValuesView</span></code></a></li>
 <li><a class="reference internal" href="#dynamodol.base.DynamoDbBaseReader.format_get_item"><code class="docutils literal notranslate"><span class="pre">DynamoDbBaseReader.format_get_item()</span></code></a></li>
 <li><a class="reference internal" href="#dynamodol.base.DynamoDbBaseReader.format_get_key"><code class="docutils literal notranslate"><span class="pre">DynamoDbBaseReader.format_get_key()</span></code></a></li>
+<li><a class="reference internal" href="#dynamodol.base.DynamoDbBaseReader.mk_db"><code class="docutils literal notranslate"><span class="pre">DynamoDbBaseReader.mk_db()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#dynamodol.base.KEY_CANNOT_NAME_AN_ITEM_ERROR_CODES"><code class="docutils literal notranslate"><span class="pre">KEY_CANNOT_NAME_AN_ITEM_ERROR_CODES</span></code></a></li>
 <li><a class="reference internal" href="#dynamodol.base.NO_SUCH_KEY_ERROR_CODES"><code class="docutils literal notranslate"><span class="pre">NO_SUCH_KEY_ERROR_CODES</span></code></a></li>
 <li><a class="reference internal" href="#dynamodol.base.NoSuchKeyError"><code class="docutils literal notranslate"><span class="pre">NoSuchKeyError</span></code></a></li>
+<li><a class="reference internal" href="#dynamodol.base.get_db"><code class="docutils literal notranslate"><span class="pre">get_db()</span></code></a></li>
 <li><a class="reference internal" href="#dynamodol.base.get_item_or_raise"><code class="docutils literal notranslate"><span class="pre">get_item_or_raise()</span></code></a></li>
 <li><a class="reference internal" href="#dynamodol.base.is_no_such_key_error"><code class="docutils literal notranslate"><span class="pre">is_no_such_key_error()</span></code></a></li>
 <li><a class="reference internal" href="#dynamodol.base.load_sample_data"><code class="docutils literal notranslate"><span class="pre">load_sample_data()</span></code></a></li>
@@ -165,8 +167,8 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">decimal_to_float</span></code>(x)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_db</span></code>([aws_access_key_id, ...])</p></td>
-<td><p></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#dynamodol.base.get_db" title="dynamodol.base.get_db"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_db</span></code></a>([aws_access_key_id, ...])</p></td>
+<td><p>A boto3 <code class="docutils literal notranslate"><span class="pre">dynamodb</span></code> resource.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#dynamodol.base.get_item_or_raise" title="dynamodol.base.get_item_or_raise"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_item_or_raise</span></code></a>(table, key, k, *[, error_cls])</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">table.get_item(Key=key)</span></code>'s <code class="docutils literal notranslate"><span class="pre">Item</span></code>, raising <code class="docutils literal notranslate"><span class="pre">error_cls</span></code> only if it is absent.</p></td>
@@ -333,6 +335,18 @@ This library is currently only useful for tables that exclusively use string val
 <span class="sig-name descname"><span class="pre">format_get_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dynamodol/base.html#DynamoDbBaseReader.format_get_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dynamodol.base.DynamoDbBaseReader.format_get_key" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="dynamodol.base.DynamoDbBaseReader.mk_db">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mk_db</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aws_access_key_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aws_secret_access_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aws_session_token</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpoint_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;DFLT_ENDPOINT_URL</span> <span class="pre">unless</span> <span class="pre">region_name</span> <span class="pre">is</span> <span class="pre">given&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dynamodol/base.html#DynamoDbBaseReader.mk_db"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dynamodol.base.DynamoDbBaseReader.mk_db" title="Link to this definition">#</a></dt>
+<dd><p>A boto3 <code class="docutils literal notranslate"><span class="pre">dynamodb</span></code> resource.</p>
+<p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> and <code class="docutils literal notranslate"><span class="pre">endpoint_url</span></code> are both passed when given (a local server
+with a region, for instance). With neither, the resource points at a local server
+(<code class="docutils literal notranslate"><span class="pre">DFLT_ENDPOINT_URL</span></code>); with a region only, boto3 picks the endpoint for that
+region. <code class="docutils literal notranslate"><span class="pre">endpoint_url=None</span></code> without a region lets boto3 pick the endpoint from
+its own configuration. The credentials are passed when <code class="docutils literal notranslate"><span class="pre">aws_access_key_id</span></code> is
+given (with <code class="docutils literal notranslate"><span class="pre">aws_session_token</span></code> when that is given too).</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py data">
@@ -352,6 +366,18 @@ string, wrong arity for the key schema): such a key is absent, not a backend fai
 <dt class="sig sig-object py" id="dynamodol.base.NoSuchKeyError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">dynamodol.base.</span></span><span class="sig-name descname"><span class="pre">NoSuchKeyError</span></span><a class="reference internal" href="../_modules/dynamodol/base.html#NoSuchKeyError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dynamodol.base.NoSuchKeyError" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="dynamodol.base.get_db">
+<span class="sig-prename descclassname"><span class="pre">dynamodol.base.</span></span><span class="sig-name descname"><span class="pre">get_db</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aws_access_key_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aws_secret_access_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aws_session_token</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpoint_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;DFLT_ENDPOINT_URL</span> <span class="pre">unless</span> <span class="pre">region_name</span> <span class="pre">is</span> <span class="pre">given&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dynamodol/base.html#get_db"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dynamodol.base.get_db" title="Link to this definition">#</a></dt>
+<dd><p>A boto3 <code class="docutils literal notranslate"><span class="pre">dynamodb</span></code> resource.</p>
+<p><code class="docutils literal notranslate"><span class="pre">region_name</span></code> and <code class="docutils literal notranslate"><span class="pre">endpoint_url</span></code> are both passed when given (a local server
+with a region, for instance). With neither, the resource points at a local server
+(<code class="docutils literal notranslate"><span class="pre">DFLT_ENDPOINT_URL</span></code>); with a region only, boto3 picks the endpoint for that
+region. <code class="docutils literal notranslate"><span class="pre">endpoint_url=None</span></code> without a region lets boto3 pick the endpoint from
+its own configuration. The credentials are passed when <code class="docutils literal notranslate"><span class="pre">aws_access_key_id</span></code> is
+given (with <code class="docutils literal notranslate"><span class="pre">aws_session_token</span></code> when that is given too).</p>
 </dd></dl>
 
 <dl class="py function">
@@ -514,7 +540,7 @@ data_fields: Tuple or None - A tuple of data fields to return from queries. If d
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=e2f3408e"></script>
+      <script src="../_static/documentation_options.js?v=d50bcae4"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

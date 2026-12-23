@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-21T17:33:34Z",
+  "built_at": "2026-12-23T15:09:11Z",
   "package": {
     "name": "dynamodol",
-    "version": "0.1.15",
+    "version": "0.1.16",
     "display_name": "dynamodol",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "cd233244e592c0c1d9b6ee816c224c86a37eb611",
-    "short_commit": "cd23324",
+    "commit": "b1eb3cab9152e20f157d366f354ecb34ca36bb3f",
+    "short_commit": "b1eb3ca",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/dynamodol",
-    "commit_url": "https://github.com/i2mint/dynamodol/commit/cd233244e592c0c1d9b6ee816c224c86a37eb611",
+    "commit_url": "https://github.com/i2mint/dynamodol/commit/b1eb3cab9152e20f157d366f354ecb34ca36bb3f",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/dynamodol",
-    "sha": "cd233244e592c0c1d9b6ee816c224c86a37eb611",
+    "sha": "b1eb3cab9152e20f157d366f354ecb34ca36bb3f",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "44930576514",
-    "run_url": "https://github.com/i2mint/dynamodol/actions/runs/44930576514",
+    "run_id": "51364172938",
+    "run_url": "https://github.com/i2mint/dynamodol/actions/runs/51364172938",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.22",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -56,20 +56,20 @@
   },
   "site": {
     "modules_documented": 3,
-    "objects_documented": 25
+    "objects_documented": 27
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.16",
+    "latest": "0.1.17",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/dynamodol && cd dynamodol\ngit checkout cd233244e592c0c1d9b6ee816c224c86a37eb611\npip install \"epythet==0.2.22\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/dynamodol && cd dynamodol\ngit checkout b1eb3cab9152e20f157d366f354ecb34ca36bb3f\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.15) is behind the latest release on PyPI (0.1.16): `pip install dynamodol` gives newer code than these docs describe."
+      "The documented version (0.1.16) is behind the latest release on PyPI (0.1.17): `pip install dynamodol` gives newer code than these docs describe."
     ]
   }
 }

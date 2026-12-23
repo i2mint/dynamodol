@@ -12,7 +12,7 @@ DynamoDB (through boto3) with a simple (dict-like or list-like) interface
 
 | `decimal_to_float`(x)                                                                              |                                                                                                                   |
 |----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| `get_db`([aws_access_key_id, ...])                                                                 |                                                                                                                   |
+| [`get_db`](#dynamodol.base.get_db)([aws_access_key_id, ...])                  | A boto3 `dynamodb` resource.                                                                                      |
 | [`get_item_or_raise`](#dynamodol.base.get_item_or_raise)(table, key, k, \*[, error_cls]) | `table.get_item(Key=key)`'s `Item`, raising `error_cls` only if it is absent.                                     |
 | [`is_no_such_key_error`](#dynamodol.base.is_no_such_key_error)(error)                       | Tell whether `error` reports a missing key.                                                                       |
 | [`load_sample_data`](#dynamodol.base.load_sample_data)()                                | For supporting doctests                                                                                           |
@@ -133,6 +133,17 @@ alias of `_BatchedValuesView`
 
 #### format_get_key(item)
 
+#### *static* mk_db(aws_access_key_id='', aws_secret_access_key='', aws_session_token='', region_name='', endpoint_url=<DFLT_ENDPOINT_URL unless region_name is given>)
+
+A boto3 `dynamodb` resource.
+
+`region_name` and `endpoint_url` are both passed when given (a local server
+with a region, for instance). With neither, the resource points at a local server
+(`DFLT_ENDPOINT_URL`); with a region only, boto3 picks the endpoint for that
+region. `endpoint_url=None` without a region lets boto3 pick the endpoint from
+its own configuration. The credentials are passed when `aws_access_key_id` is
+given (with `aws_session_token` when that is given too).
+
 ### dynamodol.base.KEY_CANNOT_NAME_AN_ITEM_ERROR_CODES *= frozenset({'ValidationException'})*
 
 Backend error codes that mean “this key cannot name an item” (wrong type, empty
@@ -145,6 +156,17 @@ Backend error codes that mean “the requested key does not exist”.
 ### *exception* dynamodol.base.NoSuchKeyError
 
 Bases: [`KeyError`](https://docs.python.org/3/builtins/exceptions.html#KeyError)
+
+### dynamodol.base.get_db(aws_access_key_id='', aws_secret_access_key='', aws_session_token='', region_name='', endpoint_url=<DFLT_ENDPOINT_URL unless region_name is given>)
+
+A boto3 `dynamodb` resource.
+
+`region_name` and `endpoint_url` are both passed when given (a local server
+with a region, for instance). With neither, the resource points at a local server
+(`DFLT_ENDPOINT_URL`); with a region only, boto3 picks the endpoint for that
+region. `endpoint_url=None` without a region lets boto3 pick the endpoint from
+its own configuration. The credentials are passed when `aws_access_key_id` is
+given (with `aws_session_token` when that is given too).
 
 ### dynamodol.base.get_item_or_raise(table, key, k, \*, error_cls=<class 'dynamodol.base.NoSuchKeyError'>, \*\*get_item_kwargs)
 
@@ -179,14 +201,14 @@ True
 
 For supporting doctests
 
-### dynamodol.base.paginated(call, , \*\*kwargs)
+### dynamodol.base.paginated(call, `/`, \*\*kwargs)
 
 Yield the `Items` of a `scan`/`query` across *all* its pages.
 
 DynamoDB returns at most ~1 MB per call and says where it stopped
 (`LastEvaluatedKey`); a single call silently truncates a bigger table.
 
-### dynamodol.base.paginated_count(call, , \*\*kwargs)
+### dynamodol.base.paginated_count(call, `/`, \*\*kwargs)
 
 The `Count` of a `Select='COUNT'` `scan`/`query` summed over all its pages.
 

@@ -5,19 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-21 17:33 UTC** from commit <a href="https://github.com/i2mint/dynamodol/commit/cd233244e592c0c1d9b6ee816c224c86a37eb611"><code>cd23324</code></a> on branch <code>master</code>, for **dynamodol 0.1.15** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 15:09 UTC** from commit <a href="https://github.com/i2mint/dynamodol/commit/b1eb3cab9152e20f157d366f354ecb34ca36bb3f"><code>b1eb3ca</code></a> on branch <code>master</code>, for **dynamodol 0.1.16** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.15) is behind the latest release on PyPI (0.1.16): `pip install dynamodol` gives newer code than these docs describe.
+- The documented version (0.1.16) is behind the latest release on PyPI (0.1.17): `pip install dynamodol` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/dynamodol/commit/cd233244e592c0c1d9b6ee816c224c86a37eb611"><code>cd233244e592c0c1d9b6ee816c224c86a37eb611</code></a> |
+| Commit | <a href="https://github.com/i2mint/dynamodol/commit/b1eb3cab9152e20f157d366f354ecb34ca36bb3f"><code>b1eb3cab9152e20f157d366f354ecb34ca36bb3f</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,15 +28,15 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>i2mint/dynamodol</code> |
-| Run | <a href="https://github.com/i2mint/dynamodol/actions/runs/44930576514">44930576514</a> |
+| Run | <a href="https://github.com/i2mint/dynamodol/actions/runs/51364172938">51364172938</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>cd233244e592c0c1d9b6ee816c224c86a37eb611</code> (in the history of the built commit) |
+| Event commit | <code>b1eb3cab9152e20f157d366f354ecb34ca36bb3f</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.22 |
+| epythet | 0.2.26 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -55,14 +55,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/dynamodol/0.1.16/">0.1.16</a>, newer than the documented version (0.1.15).
+Latest release: <a href="https://pypi.org/project/dynamodol/0.1.17/">0.1.17</a>, newer than the documented version (0.1.16).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/dynamodol && cd dynamodol
-git checkout cd233244e592c0c1d9b6ee816c224c86a37eb611
-pip install "epythet==0.2.22"
+git checkout b1eb3cab9152e20f157d366f354ecb34ca36bb3f
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
