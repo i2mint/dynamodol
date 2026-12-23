@@ -119,16 +119,40 @@ db_defaults = {
 }
 
 
+DFLT_ENDPOINT_URL = "http://localhost:8000"  # DynamoDB Local
+
+
+class _NotGiven:
+    def __repr__(self):
+        return "<DFLT_ENDPOINT_URL unless region_name is given>"
+
+
+_NOT_GIVEN = _NotGiven()
+
+
 def get_db(
     aws_access_key_id="",
     aws_secret_access_key="",
     aws_session_token="",
     region_name="",
-    endpoint_url="http://localhost:8000",
+    endpoint_url=_NOT_GIVEN,
 ):
-    resource_kwargs = (
-        {"region_name": region_name} if region_name else {"endpoint_url": endpoint_url}
-    )
+    """A boto3 ``dynamodb`` resource.
+
+    ``region_name`` and ``endpoint_url`` are both passed when given (a local server
+    with a region, for instance). With neither, the resource points at a local server
+    (``DFLT_ENDPOINT_URL``); with a region only, boto3 picks the endpoint for that
+    region. ``endpoint_url=None`` without a region lets boto3 pick the endpoint from
+    its own configuration. The credentials are passed when ``aws_access_key_id`` is
+    given (with ``aws_session_token`` when that is given too).
+    """
+    if endpoint_url is _NOT_GIVEN:
+        endpoint_url = None if region_name else DFLT_ENDPOINT_URL
+    resource_kwargs = {}
+    if region_name:
+        resource_kwargs["region_name"] = region_name
+    if endpoint_url or not region_name:
+        resource_kwargs["endpoint_url"] = endpoint_url
     if aws_access_key_id:
         resource_kwargs["aws_access_key_id"] = aws_access_key_id
         resource_kwargs["aws_secret_access_key"] = aws_secret_access_key
